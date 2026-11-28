@@ -255,10 +255,6 @@ export class SingleplayerServer {
         return successResponse("Renamed")
     }
 
-    public pollPurchasedCoins(): SingleplayerResponse<never> {
-        return successResponse("No coins")
-    }
-
     public fetchInfo(): SingleplayerResponse<InfoEntry> {
         return successResponse("Success", [
             { key: "minimal_client_version", value: "5" },

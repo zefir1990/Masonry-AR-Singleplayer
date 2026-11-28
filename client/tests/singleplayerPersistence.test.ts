@@ -65,15 +65,6 @@ describe("singleplayer operations", () => {
         ])
     })
 
-    test("responds that no purchased coins are available", () => {
-        const { server } = createTestServer()
-
-        const response = server.pollPurchasedCoins()
-
-        assert.equal(response.code, 0)
-        assert.equal(response.message, "No coins")
-    })
-
     test("applies entity settings stored in the singleplayer state", () => {
         const storage = createStorageWithState(createStoredState({
             sessionPrivateUuid: HERO_PRIVATE_UUID,

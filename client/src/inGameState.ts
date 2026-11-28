@@ -35,9 +35,7 @@ import { GameUtils } from "./gameUtils.js"
 declare function _t(key: string): string
 declare function _alert(args: { text: string, okCallback: () => void }): void
 declare function _confirm(args: { text: string, okCallback: () => void, cancelCallback: () => void }): void
-import { int } from "./types.js"
 import { FailbackGeolocationController } from "./failbackGeolocationController.js"
-import { ApiClient } from "./apiClient.js"
 
 export class InGameState extends State implements GeolocationControllerDelegate,
     EntitiesControllerDelegate,
@@ -66,8 +64,6 @@ export class InGameState extends State implements GeolocationControllerDelegate,
     private gameplayGuiController = new GameplayGuiController(this.gameData)
     private startingGeolocationPosition: GameGeolocationPosition
     private heroEntityUUID: string
-    private coinPollInterval: int = 0
-    private lastCoinPollTime: int = 0
     private joypadController = new JoypadController()
     private nextPositionTubeController!: NextPositionTubeController
     private readonly joypadMovementSpeed = 0.0000015
@@ -91,9 +87,6 @@ export class InGameState extends State implements GeolocationControllerDelegate,
             args.name,
             args.context
         )
-
-        this.coinPollInterval = 30000
-        this.lastCoinPollTime = 0
 
         this.name = args.name
         this.context = args.context
@@ -253,10 +246,6 @@ export class InGameState extends State implements GeolocationControllerDelegate,
         )
     }
 
-    public buyCoins() {
-        debugPrint("Purchasing coins is not available in singleplayer")
-    }
-
     private build() {
         if (this.gameData.isLocationResolvedOnce() == false) {
             _alert({
@@ -345,22 +334,7 @@ export class InGameState extends State implements GeolocationControllerDelegate,
 
 
 
-    async pollPurchasedCoins() {
-        console.log("Polling for purchased coins...");
-        try {
-            await ApiClient.pollPurchasedCoins();
-        } catch (error) {
-            // Error handling is already done in ApiClient or can be ignored here as per original logic which just logged it.
-            // But detailed logging is inside ApiClient now.
-        }
-    }
-
     step() {
-        const currentTime = Date.now();
-        if (currentTime - this.lastCoinPollTime >= this.coinPollInterval) {
-            this.lastCoinPollTime = currentTime;
-            this.pollPurchasedCoins();
-        }
         this.joypadMovementStep()
         this.autoPickupStep()
         this.inGameStateSceneController.step()

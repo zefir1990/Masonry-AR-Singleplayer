@@ -17,10 +17,6 @@ export class ApiClient {
         return this.serverInstance
     }
 
-    public static async pollPurchasedCoins(): Promise<SingleplayerResponse<never>> {
-        return this.server.pollPurchasedCoins()
-    }
-
     public static async fetchServerInfo(): Promise<SingleplayerResponse<InfoEntry>> {
         return this.server.fetchInfo()
     }
