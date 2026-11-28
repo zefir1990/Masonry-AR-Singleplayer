@@ -20,6 +20,4 @@ def runCommand(command):
 
 deleteDirectory("D:/WAMP/www/masonry-ar/client/build")
 copyFiles("D:/Sources/Masonry-AR/client/build", "D:/WAMP/www/masonry-ar/client/build")
-copyFiles("D:/Sources/Masonry-AR/server/src", "D:/WAMP/www/masonry-ar/server")
-copyFiles("D:/Sources/MasonryARConfigOverride", "D:/WAMP/www/masonry-ar/server")
 

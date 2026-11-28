@@ -1,53 +1,10 @@
 services:
-  mongo:
-    image: mongo:latest
-    container_name: masonry-mongo
-    volumes:
-      - mongo_data:/data/db
-    networks:
-      - masonry-net
-
-  redis:
-    image: redis:latest
-    container_name: masonry-redis
-    networks:
-      - masonry-net
-
-  api:
-    build: ./server
-    container_name: masonry-api
-    depends_on:
-      - mongo
-      - redis
-    networks:
-      - masonry-net
-    environment:
-      - CLIENT_URL=${CLIENT_URL:-https://localhost:8080}
-      - MONGO_URL=mongodb://mongo:27017/demens_masonry_ar
-      - REDIS_URL=redis://redis:6379
-      - USE_LOCALHOST_SSL=${USE_LOCALHOST_SSL:-true}
-    volumes:
-      - ./server/certs:/app/certs # dev localhost ssls
-
   client:
     build: ./client
     container_name: masonry-client
     ports:
       - "8080:8080"
-    depends_on:
-      - api
-    networks:
-      - masonry-net
     environment:
-      - API_PATH=${API_PATH:-.}
-      - API_SERVER_URL=${API_SERVER_URL:-https://api:3000}
       - USE_LOCALHOST_SSL=${USE_LOCALHOST_SSL:-true}
     volumes:
-      - ./server/certs:/server/certs # dev localohost ssls
-
-networks:
-  masonry-net:
-    driver: bridge
-
-volumes:
-  mongo_data:
+      - ./client/certs:/app/certs

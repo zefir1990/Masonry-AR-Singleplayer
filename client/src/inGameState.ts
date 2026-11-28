@@ -254,7 +254,7 @@ export class InGameState extends State implements GeolocationControllerDelegate,
     }
 
     public buyCoins() {
-        window.location.href = `${Constants.apiPath}/server/buyCoins?payment_provider=nowpayments`
+        debugPrint("Purchasing coins is not available in singleplayer")
     }
 
     private build() {

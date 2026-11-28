@@ -133,3 +133,5 @@ dist
 
 build/*.js
 src-preprocessed/*.ts
+/src-preprocessed/
+/build-tests/

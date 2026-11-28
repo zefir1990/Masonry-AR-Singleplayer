@@ -26,13 +26,18 @@ def process_file(input_file, output_file, rules):
             file.write(new_line)
 
 def process_files_in_folder(input_folder, output_folder, rules, silent_mode=True):
-    for filename in os.listdir(input_folder):
-        if filename.endswith(".ts"):
-            input_file = os.path.join(input_folder, filename)
-            output_file = os.path.join(output_folder, filename)
-            process_file(input_file, output_file, rules)
-            if not silent_mode:
-                print(f"File {filename} processed and saved in {output_folder}.")
+    for root, dirs, files in os.walk(input_folder):
+        relative_path = os.path.relpath(root, input_folder)
+        output_root = output_folder if relative_path == "." else os.path.join(output_folder, relative_path)
+        if not os.path.exists(output_root):
+            os.makedirs(output_root)
+        for filename in files:
+            if filename.endswith(".ts"):
+                input_file = os.path.join(root, filename)
+                output_file = os.path.join(output_root, filename)
+                process_file(input_file, output_file, rules)
+                if not silent_mode:
+                    print(f"File {filename} processed and saved in {output_root}.")
 
 if __name__ == "__main__":
     if len(sys.argv) < 4:

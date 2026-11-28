@@ -1,9 +1,0 @@
-pub mod authorize;
-pub mod build;
-pub mod catch_entity;
-pub mod destroy;
-pub mod entities;
-pub mod info;
-pub mod poll_purchased_coins;
-pub mod set_building_name;
-pub mod set_order;

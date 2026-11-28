@@ -15,20 +15,20 @@ Masonry-AR is an augmented reality (AR) game centered around Freemasonry. Player
 
 ## Architecture
 
-The project stack:
--   **Client**: TypeScript-based web application (Three.js, WebXR). Served via Node.js on port 8080.
--   **Server**: Rust (Axum) API on port 3000.
--   **Database**: MongoDB (Persistent Data: Heroes, Buildings) + Redis (Volatile Data: Entities, Geo-index).
+This is the singleplayer edition of Masonry-AR. The whole game runs in the browser and does not require a backend service.
+
+- **Client**: TypeScript-based web application (Three.js, WebXR). Served via Node.js on port 8080.
+- **Game Logic**: The singleplayer game server is implemented in TypeScript and runs inside the client bundle.
+- **Persistence**: Game state (hero, buildings, spawned entities and settings) is stored in the browser `localStorage`.
+- **Geolocation**: Positions come from the browser geolocation API.
 
 ## Prerequisites
 
--   **Rust**: v1.88+ (with cargo)
--   **Node.js**: v20+ (client only)
--   **Python**: v3.x (for build scripts)
--   **MongoDB**: Running locally on port 27017.
--   **Redis**: Running locally on port 6379.
+- **Node.js**: v20+ (client only)
+- **Python**: v3.x (for build scripts)
 
 ## SSL Configuration
+
 By default, the application runs on HTTPS using self-signed certificates **to support local development features like location access, which require a secure context**.
 
 > **WARNING**: These self-signed certificates are for **DEVELOPMENT ONLY**. NEVER use them in a production environment.
@@ -53,15 +53,23 @@ environment:
     python3 build_run.py
     ```
     This script will:
+    -   Install client dependencies if needed.
     -   Build the client TypeScript code.
-    -   Build the Rust API server (`cargo build`).
-    -   Start the **API Server** at `https://localhost:3000`.
     -   Start the **Client Server** at `https://localhost:8080`.
 
 3.  **Access the Game**:
     Open [https://localhost:8080](https://localhost:8080) in your browser.
-    
-    > **Note**: Because the project uses self-signed certificates for HTTPS (required for WebXR), you must accept the security warning in your browser for **BOTH** `https://localhost:3000` (API) and `https://localhost:8080` (Client).
+
+    > **Note**: Because the project uses self-signed certificates for HTTPS (required for WebXR), you must accept the security warning in your browser.
+
+## Tests
+
+The singleplayer game logic has an automated test suite powered by the Node.js test runner.
+
+```bash
+cd client
+npm test
+```
 
 ## Docker
 
@@ -74,38 +82,9 @@ To run the application in a production environment (e.g., on a VPS behind a reve
 USE_LOCALHOST_SSL="false" docker compose up --build -d
 ```
 
-## Configuration
-
-You can configure the server and client URLs using environment variables when running the build script:
-
-### Environment Variables
-
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `API_PATH` | The base URL of the API server (used by the Client). | `https://localhost:3000` |
-| `CLIENT_URL` | The origin of the Client app (used by Server for CORS). | `https://localhost:8080` |
-
-### Custom Domain Example
-
-If you are running the client and server on different domains/ports, you must specify both to ensure Cross-Origin Resource Sharing (CORS) works correctly:
-
-```bash
-# Example: Client on port 9000, API on custom domain
-export CLIENT_URL=https://localhost:9000
-export API_PATH=https://my-api-server.com
-
-python3 build_run.py
-```
-
-> **Important**: The `CLIENT_URL` must match the actual origin from which you access the client in your browser. If they do not match, the server will reject API requests with credential errors.
-
 ## Tools & Technologies
 
 -   [Three.js](https://threejs.org/)
 -   [TypeScript](https://www.typescriptlang.org/)
--   [Rust](https://www.rust-lang.org/)
--   [Axum](https://github.com/tokio-rs/axum)
 -   [Node.js](https://nodejs.org/) (client server only)
--   [MongoDB](https://www.mongodb.com/)
--   [Redis](https://redis.io/)
 -   [Python](https://www.python.org/)
