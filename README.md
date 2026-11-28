@@ -82,6 +82,16 @@ To run the application in a production environment (e.g., on a VPS behind a reve
 USE_LOCALHOST_SSL="false" docker compose up --build -d
 ```
 
+## GitHub Pages
+
+The game can be published as a static site. The deployment builds the client and pushes only the runtime files to the orphan `gh-pages` branch.
+
+```bash
+python3 client/tools/deploy_gh_pages.py
+```
+
+After the first deployment, open the repository settings and set **Pages → Build and deployment → Source** to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`. The site is then served at `https://zefir1990.github.io/Masonry-AR-Singleplayer/`.
+
 ## Tools & Technologies
 
 -   [Three.js](https://threejs.org/)

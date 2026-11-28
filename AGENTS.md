@@ -26,6 +26,7 @@ python3 install_tools.py          # from repo root: install client dependencies
 python3 build_run.py              # from repo root: build client and start server
 python3 tools/build.py            # build only (preprocess + tsc + copy libs)
 npm test                          # compile tests and run the node test runner
+python3 client/tools/deploy_gh_pages.py  # build and publish the static site to the gh-pages branch
 docker compose up --build -d      # containerized run (USE_LOCALHOST_SSL=false behind a proxy)
 ```
 
